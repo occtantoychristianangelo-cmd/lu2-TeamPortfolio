@@ -21,6 +21,8 @@ Text Domain: teamportfolio
     --muted: #56584e;
     --border: rgba(42, 55, 35, 0.18);
     --shadow: 0 18px 48px rgba(12, 10, 8, 0.09);
+    --font-body: "DM Sans", "Segoe UI", Arial, sans-serif;
+    --font-display: "DM Serif Display", Georgia, serif;
 }
 
 html.christmas-mode {
@@ -95,7 +97,7 @@ html {
 
 body {
     margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: var(--font-body);
     background: var(--bg);
     color: var(--text);
     line-height: 1.65;
@@ -225,7 +227,9 @@ img {
     min-height: calc(100vh - 76px);
     min-height: min(840px, calc(100svh - 76px));
     padding: clamp(80px, 10vh, 120px) 0;
-    background: linear-gradient(125deg, #2a3723 0%, #303f28 48%, #26331f 100%);
+    background:
+        radial-gradient(ellipse at 52% 105%, rgba(110, 132, 84, 0.2), transparent 52%),
+        linear-gradient(125deg, #2a3723 0%, #303f28 48%, #26331f 100%);
     color: var(--paper);
 }
 
@@ -237,6 +241,9 @@ img {
     height: 640px;
     border: 1px solid rgba(220, 188, 152, 0.15);
     border-radius: 50%;
+    box-shadow:
+        0 0 0 82px rgba(220, 188, 152, 0.025),
+        0 0 0 164px rgba(232, 229, 221, 0.018);
     content: "";
     animation: heroRingDrift 24s ease-in-out infinite alternate;
 }
@@ -251,6 +258,49 @@ img {
     content: "";
     pointer-events: none;
     animation: heroGlowDrift 18s ease-in-out infinite alternate;
+}
+
+.hero-liquid {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    width: min(76vw, 980px);
+    aspect-ratio: 1;
+    border-radius: 62% 38% 45% 55% / 48% 42% 58% 52%;
+    background:
+        radial-gradient(ellipse at 36% 38%, rgba(220, 188, 152, 0.24), transparent 48%),
+        radial-gradient(ellipse at 68% 64%, rgba(185, 187, 168, 0.22), transparent 52%);
+    filter: blur(48px);
+    opacity: 0.64;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: liquidMorph 22s ease-in-out infinite alternate;
+}
+
+.hero-liquid::before,
+.hero-liquid::after {
+    position: absolute;
+    width: 56%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    content: "";
+    filter: blur(28px);
+    pointer-events: none;
+}
+
+.hero-liquid::before {
+    top: 4%;
+    left: 3%;
+    background: radial-gradient(circle, rgba(220, 188, 152, 0.25), transparent 70%);
+    animation: liquidBloom 18s ease-in-out infinite alternate;
+}
+
+.hero-liquid::after {
+    right: 2%;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(185, 187, 168, 0.24), transparent 70%);
+    animation: liquidBloom 23s ease-in-out -7s infinite alternate-reverse;
 }
 
 .hero-inner {
@@ -283,6 +333,8 @@ img {
     margin: 0 0 18px;
     line-height: 1.04;
     letter-spacing: -0.06em;
+    font-family: var(--font-display);
+    font-weight: 400;
 }
 
 .hero-copy h1 {
@@ -744,6 +796,30 @@ img {
 .project-content > p:not(.project-type) {
     margin: 0;
     color: var(--muted);
+}
+
+.project-content > p.project-audience {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 11px 13px;
+    border-left: 3px solid var(--sand);
+    background: rgba(42, 55, 35, 0.045);
+}
+
+.project-audience strong {
+    flex: 0 0 auto;
+    color: var(--forest);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.project-audience span {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
 }
 
 .project-points {
@@ -1492,7 +1568,7 @@ img {
         grid-template-columns: 1fr;
     }
 
-    .game-grid {
+    .games-section .game-grid {
         grid-template-columns: 1fr;
     }
 

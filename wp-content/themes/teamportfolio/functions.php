@@ -22,7 +22,8 @@ function teamportfolio_enqueue_assets() {
     $home_version = file_exists($theme_directory . '/css/homesection.css') ? filemtime($theme_directory . '/css/homesection.css') : wp_get_theme()->get('Version');
     $motion_version = file_exists($theme_directory . '/js/motion.js') ? filemtime($theme_directory . '/js/motion.js') : wp_get_theme()->get('Version');
 
-    wp_enqueue_style('teamportfolio-style', get_template_directory_uri() . '/css/style.css', array(), $style_version);
+    wp_enqueue_style('teamportfolio-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap', array(), null);
+    wp_enqueue_style('teamportfolio-style', get_template_directory_uri() . '/css/style.css', array('teamportfolio-fonts'), $style_version);
     wp_enqueue_style('teamportfolio-home', get_template_directory_uri() . '/css/homesection.css', array('teamportfolio-style'), $home_version);
     wp_enqueue_script('teamportfolio-motion', get_template_directory_uri() . '/js/motion.js', array(), $motion_version, true);
 }

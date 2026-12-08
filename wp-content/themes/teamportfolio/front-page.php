@@ -1,7 +1,17 @@
 <?php get_header(); ?>
 
+<div class="site-preloader" aria-hidden="true">
+    <div class="preloader-content">
+        <span class="preloader-mark">LU2</span>
+        <span class="preloader-caption">TEAM PORTFOLIO</span>
+        <span class="preloader-progress"><span></span></span>
+        <span class="preloader-message">Bringing the team together</span>
+    </div>
+</div>
+
 <main id="main-content">
     <section class="hero" id="home">
+        <div class="hero-liquid" aria-hidden="true"></div>
         <div class="container hero-inner">
             <div class="hero-copy" data-reveal>
                 <p class="eyebrow">A team of makers</p>
@@ -13,22 +23,29 @@
                 </div>
             </div>
 
-            <div class="hero-visual" aria-label="Preview of the BotiTea drink shop management system" data-reveal>
+            <div class="hero-visual" role="group" aria-label="LU2 team and featured projects" data-reveal>
                 <div class="visual-orb orb-one"></div>
                 <div class="visual-orb orb-two"></div>
-                <div class="kiosk-card">
-                    <div class="kiosk-topline">
-                        <span class="kiosk-mark" aria-hidden="true">B</span>
-                        <span>BotiTea <small>DRINK SHOP</small></span>
-                        <span class="kiosk-status"><i></i> SHOP DASHBOARD</span>
+                <div class="portfolio-card">
+                    <div class="portfolio-topline">
+                        <span class="portfolio-mark" aria-hidden="true">LU2</span>
+                        <span>LU2 <small>TEAM PORTFOLIO</small></span>
+                        <span class="portfolio-status"><i></i> FOUR MAKERS</span>
                     </div>
-                    <p class="kiosk-greeting">A clearer view of the shop.</p>
-                    <div class="kiosk-menu">
-                        <div class="menu-item"><span class="menu-emoji" aria-hidden="true">🧋</span><span><strong>Order tracking</strong><small>Keep up with incoming orders</small></span><b>→</b></div>
-                        <div class="menu-item"><span class="menu-emoji" aria-hidden="true">🥤</span><span><strong>Drink products</strong><small>Milk tea and other drinks</small></span><b>→</b></div>
-                        <div class="menu-item"><span class="menu-emoji" aria-hidden="true">👥</span><span><strong>Staff tools</strong><small>Accounts for the shop team</small></span><b>→</b></div>
+                    <p class="portfolio-greeting">Four makers. Two projects.</p>
+                    <div class="hero-project-list">
+                        <a class="hero-project-card" href="#projects">
+                            <img class="hero-project-thumb" src="<?php echo esc_url(get_theme_file_uri('/assets/image/ProjectsImages/BotiTeaLogo.png')); ?>" alt="" width="408" height="612" decoding="async">
+                            <span class="hero-project-copy"><strong>BotiTea</strong><small>Drink shop management</small></span>
+                            <span class="hero-project-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a class="hero-project-card" href="#projects">
+                            <img class="hero-project-thumb" src="<?php echo esc_url(get_theme_file_uri('/assets/image/ProjectsImages/RestoFreenoLogo.jpg')); ?>" alt="" width="693" height="693" decoding="async">
+                            <span class="hero-project-copy"><strong>Resto Freeno</strong><small>Restaurant operations</small></span>
+                            <span class="hero-project-arrow" aria-hidden="true">↗</span>
+                        </a>
                     </div>
-                    <div class="kiosk-footer"><span>Drink shop management</span><span class="kiosk-arrow" aria-hidden="true">↗</span></div>
+                    <div class="portfolio-footer"><span>Our work, made together</span><span class="portfolio-arrow" aria-hidden="true">↗</span></div>
                 </div>
                 <span class="floating-tag tag-top">Our projects</span>
                 <span class="floating-tag tag-bottom">Made together</span>
@@ -147,6 +164,7 @@
                         <p class="project-type">TEAM WEBSITE · PORTFOLIO</p>
                         <h3>LU2 Portfolio</h3>
                         <p>A single portfolio for our team: meet each member, explore our projects, and find direct email and Facebook links.</p>
+                        <p class="project-audience"><strong>Made for</strong><span>Visitors discovering the team and its projects</span></p>
                         <ul class="project-points">
                             <li>Four individual member profiles</li>
                             <li>Project highlights and team contacts</li>
@@ -155,7 +173,6 @@
                         <details class="project-details">
                             <summary>Project snapshot</summary>
                             <p><strong>Purpose:</strong> Bring the four team profiles, project summaries, and contact links together in one place.</p>
-                            <p><strong>For:</strong> Visitors who want to meet the team and explore its work.</p>
                             <p><strong>Preview:</strong> Screenshot of the portfolio website.</p>
                             <ol class="project-flow" aria-label="Portfolio visitor flow">
                                 <li><span>01</span> Meet the team</li>
@@ -185,6 +202,7 @@
                             </div>
                         </div>
                         <p>BotiTea helps a milk tea and drinks shop manage its day-to-day service. Its focused interface brings drink products, incoming orders, and staff tools into one place.</p>
+                        <p class="project-audience"><strong>Made for</strong><span>Drink shop staff and administrators</span></p>
                         <ul class="project-points">
                             <li>Track new, received, and cancelled orders</li>
                             <li>Manage milk tea and other drink products</li>
@@ -192,7 +210,6 @@
                         </ul>
                         <details class="project-details">
                             <summary>Project snapshot</summary>
-                            <p><strong>Audience:</strong> Staff and administrators at a milk tea and drinks shop.</p>
                             <p><strong>Focus:</strong> A focused set of shop tools for order tracking, drink catalog management, and staff accounts.</p>
                             <p><strong>Scope:</strong> BotiTea is a smaller, drinks-focused system compared with Resto Freeno’s wider restaurant operations coverage.</p>
                             <ol class="project-flow" aria-label="BotiTea system areas">
@@ -223,6 +240,7 @@
                             </div>
                         </div>
                         <p>Resto Freeno explores how restaurant teams can see orders, table sessions, and stock information together during daily service.</p>
+                        <p class="project-audience"><strong>Made for</strong><span>Restaurant teams managing daily service</span></p>
                         <ul class="project-points">
                             <li>Order flow overview</li>
                             <li>Table session visibility</li>
@@ -230,7 +248,6 @@
                         </ul>
                         <details class="project-details">
                             <summary>Project snapshot</summary>
-                            <p><strong>Audience:</strong> Restaurant teams keeping track of daily service.</p>
                             <p><strong>Focus:</strong> Bringing order flow, table sessions, and stock information into one overview.</p>
                             <p><strong>Status:</strong> Restaurant-operations interface concept.</p>
                             <ol class="project-flow" aria-label="Resto Freeno overview">
@@ -432,6 +449,7 @@
     </section>
 
     <div class="christmas-snowfall" aria-hidden="true"></div>
+    <div class="cursor-trail" data-flake-src="<?php echo esc_url(get_theme_file_uri('/assets/image/snowflake.svg')); ?>" aria-hidden="true"></div>
     <div class="jose-peek" aria-hidden="true">
         <img src="<?php echo esc_url(get_theme_file_uri('/assets/image/jose.png')); ?>" alt="" decoding="async">
     </div>

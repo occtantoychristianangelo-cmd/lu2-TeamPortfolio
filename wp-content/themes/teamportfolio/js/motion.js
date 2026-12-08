@@ -1,4 +1,23 @@
 (function () {
+    var sitePreloader = document.querySelector(".site-preloader");
+    if (sitePreloader) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            if (sitePreloader.parentNode) {
+                sitePreloader.parentNode.removeChild(sitePreloader);
+            }
+        } else {
+            sitePreloader.classList.add("is-managed");
+            window.setTimeout(function () {
+                sitePreloader.classList.add("is-hidden");
+                window.setTimeout(function () {
+                    if (sitePreloader.parentNode) {
+                        sitePreloader.parentNode.removeChild(sitePreloader);
+                    }
+                }, 450);
+            }, 1550);
+        }
+    }
+
     var resumeDialog = document.querySelector(".resume-dialog");
     if (resumeDialog && typeof resumeDialog.showModal === "function") {
         var resumeImage = resumeDialog.querySelector(".resume-dialog-image");
@@ -401,6 +420,85 @@
         });
         puzzleShuffle.addEventListener("click", shufflePuzzle);
         shufflePuzzle();
+    }
+
+    var cursorTrail = document.querySelector(".cursor-trail");
+    var heroVisual = document.querySelector(".hero-visual");
+    var supportsCursorTrail = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (heroVisual && supportsCursorTrail && !reduceMotion) {
+        heroVisual.addEventListener("pointermove", function (event) {
+            if (event.pointerType === "touch") {
+                return;
+            }
+
+            var bounds = heroVisual.getBoundingClientRect();
+            var horizontalOffset = (event.clientX - bounds.left) / bounds.width - 0.5;
+            var verticalOffset = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+            heroVisual.style.setProperty("--card-tilt-x", (-verticalOffset * 5).toFixed(2) + "deg");
+            heroVisual.style.setProperty("--card-tilt-y", (horizontalOffset * 7).toFixed(2) + "deg");
+        }, { passive: true });
+
+        heroVisual.addEventListener("pointerleave", function () {
+            heroVisual.style.setProperty("--card-tilt-x", "0deg");
+            heroVisual.style.setProperty("--card-tilt-y", "0deg");
+        }, { passive: true });
+    }
+
+    if (cursorTrail && supportsCursorTrail && !reduceMotion) {
+        var flakeSource = cursorTrail.dataset.flakeSrc;
+        var lastTrailX = null;
+        var lastTrailY = null;
+        var lastTrailTime = 0;
+        var trailSpawnIndex = 0;
+
+        cursorTrail.style.setProperty("--flake-mask", 'url("' + flakeSource + '")');
+
+        document.addEventListener("pointermove", function (event) {
+            if (event.pointerType === "touch" || document.visibilityState !== "visible") {
+                return;
+            }
+
+            var now = window.performance.now();
+            if (lastTrailX === null) {
+                lastTrailX = event.clientX;
+                lastTrailY = event.clientY;
+                return;
+            }
+
+            var deltaX = event.clientX - lastTrailX;
+            var deltaY = event.clientY - lastTrailY;
+
+            if (now - lastTrailTime < 70 || deltaX * deltaX + deltaY * deltaY < 256) {
+                return;
+            }
+
+            lastTrailX = event.clientX;
+            lastTrailY = event.clientY;
+            lastTrailTime = now;
+
+            if (cursorTrail.childElementCount >= 18) {
+                cursorTrail.firstElementChild.remove();
+            }
+
+            var particle = document.createElement("span");
+            var isSnowflake = trailSpawnIndex % 3 === 0;
+            trailSpawnIndex += 1;
+            particle.className = "cursor-trail-particle" + (isSnowflake ? "" : " is-spark");
+            particle.setAttribute("aria-hidden", "true");
+            particle.style.left = event.clientX + "px";
+            particle.style.top = event.clientY + "px";
+            particle.style.setProperty("--trail-size", (isSnowflake ? 24 + Math.random() * 14 : 5 + Math.random() * 4) + "px");
+            particle.style.setProperty("--trail-drift-x", (Math.random() * 44 - 22) + "px");
+            particle.style.setProperty("--trail-drift-y", (20 + Math.random() * 34) + "px");
+            particle.style.setProperty("--trail-rotation", Math.random() * 100 - 50 + "deg");
+            particle.addEventListener("animationend", function () {
+                particle.remove();
+            }, { once: true });
+            cursorTrail.appendChild(particle);
+        }, { passive: true });
     }
 
     var josePeek = document.querySelector(".jose-peek");
