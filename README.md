@@ -34,13 +34,13 @@ LU2 Portfolio is a responsive team website built as a custom WordPress theme. It
 <table>
   <tr>
     <td align="center" width="50%">
-      <strong>🧋 BotiTea</strong><br>
-      A drinks shop management system for orders, products, and staff.<br><br>
+      <strong><img src="wp-content/themes/teamportfolio/assets/image/ProjectsImages/BotiTeaLogo.png" alt="" height="34" align="middle"> BotiTea</strong><br>
+      A drinks shop management system for orders, products, and staff, focused on beverage-shop workflows.<br><br>
       <img src="wp-content/themes/teamportfolio/assets/image/ProjectsImages/BotiTea-S1.png" alt="BotiTea dashboard preview" width="100%">
     </td>
     <td align="center" width="50%">
-      <strong>🍽️ Resto Freeno</strong><br>
-      Restaurant operations for orders, tables, and stock.<br><br>
+      <strong><img src="wp-content/themes/teamportfolio/assets/image/ProjectsImages/RestoFreenoLogo.jpg" alt="" height="34" align="middle"> Resto Freeno</strong><br>
+      Restaurant operations for orders, tables, and stock across a broader service workflow.<br><br>
       <img src="wp-content/themes/teamportfolio/assets/image/ProjectsImages/RestoFreeno-S1.png" alt="Resto Freeno system preview" width="100%">
     </td>
   </tr>
@@ -97,8 +97,16 @@ Resto Freeno explores a wider view of daily restaurant service. The concept brin
 - **View resumes:** Open each member’s resume JPEG in an animated image viewer.
 - **Explore projects:** Browse screenshots and expandable summaries for the portfolio, BotiTea, and Resto Freeno.
 - **Play a little:** Try the interactive games section and its portrait puzzles.
-- **Enjoy thoughtful motion:** Scroll reveals and interface transitions add movement while reduced-motion preferences are respected.
+- **Enjoy thoughtful motion:** A branded two-second preloader leads into the hero, with slow background orbs, gently drifting project tiles, a soft team-status pulse, and staggered scroll reveals. Motion is disabled or simplified for visitors who prefer reduced motion.
 - **Use it on any screen:** Responsive layouts adapt the portfolio for desktop, tablet, and mobile.
+
+### 🎮 The three mini-games
+
+| Game | How to play |
+|:--|:--|
+| **Memory match** | Start a round and find all eight matching pairs. |
+| **Whack-a-mole** | Tap the mole as often as possible before the 20-second timer ends. |
+| **Sliding portrait** | Choose a team portrait, then slide the tiles to put the image back together. |
 
 ## 👋 The team
 
@@ -162,6 +170,23 @@ This repository contains a WordPress site. Start it with a local WordPress envir
 
 To install only the theme in an existing WordPress site, copy `wp-content/themes/teamportfolio/` into that site's `wp-content/themes/` directory and activate it from the dashboard.
 
+## 🛠️ Customizing the site
+
+Most of the portfolio content is maintained in the theme rather than entered as WordPress posts. Use these locations when making updates:
+
+| Update | Where to look |
+|:--|:--|
+| Hero copy, project details, profiles, and page sections | `wp-content/themes/teamportfolio/front-page.php` |
+| Project logos and screenshots | `wp-content/themes/teamportfolio/assets/image/ProjectsImages/` |
+| Team portraits and background image | `wp-content/themes/teamportfolio/assets/image/` |
+| Resume images | `wp-content/themes/teamportfolio/assets/image/Resume/` |
+| Global colors, typography, and shared components | `wp-content/themes/teamportfolio/css/style.css` |
+| Homepage layout, hero visuals, and motion keyframes | `wp-content/themes/teamportfolio/css/homesection.css` |
+| Carousel, games, resume viewer, and motion behavior | `wp-content/themes/teamportfolio/js/motion.js` |
+| Theme setup, menus, and asset loading | `wp-content/themes/teamportfolio/functions.php` |
+
+When replacing an image, keep its path in sync with the markup and write meaningful alternative text for images that convey information. Decorative images should keep empty alt text.
+
 ## 🎨 Design notes
 
 The interface uses a quiet, earthy palette with clear contrast and small moments of motion.
@@ -175,6 +200,13 @@ The interface uses a quiet, earthy palette with clear contrast and small moments
 | Sand | `#dcbc98` |
 
 Motion is reduced for visitors whose device requests reduced motion. The resume viewer, menus, and interactive controls are designed to work with keyboard input as well.
+
+### Accessibility details
+
+- The page uses labeled sections and landmarks so visitors can navigate by page structure.
+- Interactive elements use native links, buttons, form controls, and a dialog for viewing resumes.
+- Game status messages use live regions to announce updates to assistive technology.
+- Reduced-motion preferences turn off or simplify continuous animation and scroll-reveal effects.
 
 ## 📌 Project context
 
