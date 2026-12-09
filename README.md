@@ -174,7 +174,7 @@ To install only the theme in an existing WordPress site, copy `wp-content/themes
 
 This repository includes a Dockerfile for Railway. The WordPress service needs to connect to the MySQL service in the same Railway project, and uploaded media should use persistent storage.
 
-1. In Railway, open the WordPress service connected to this GitHub repository and deploy it with the repository's `Dockerfile`. Set the service variable `PORT` to `80`, the port used by Apache in the WordPress image.
+1. In Railway, open the WordPress service connected to this GitHub repository and set its **Settings → Build → Builder** to **Dockerfile**. The deployment details should show the Dockerfile-based image, not `php@8.4.28`. Set the service variable `PORT` to `80`, the port used by Apache in the WordPress image.
 2. In the WordPress service's **Variables** tab, add `WORDPRESS_DB_HOST`, `WORDPRESS_DB_NAME`, `WORDPRESS_DB_USER`, and `WORDPRESS_DB_PASSWORD`. Set each value to a reference to the matching `MYSQLHOST`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` variable on your MySQL service. Use Railway's variable picker to select the MySQL service. Also add `MYSQLPORT` as a reference to the MySQL service's `MYSQLPORT` variable.
 3. In the WordPress service's **Settings → Networking**, generate a public domain.
 4. Attach a Railway volume to the WordPress service at `/var/www/html/wp-content/uploads` so media uploads persist across deploys.
