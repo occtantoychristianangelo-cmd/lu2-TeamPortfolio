@@ -6,6 +6,8 @@
 
 **A custom WordPress portfolio for the LU2 team — built to introduce the people, showcase the projects, and make it easy to connect.**
 
+<h2 align="center"><a href="https://lu2-teamportfolio-production.up.railway.app/">🌐 OPEN THE LIVE PORTFOLIO ↗</a></h2>
+
 <p>
   <img src="https://img.shields.io/badge/WordPress-theme-21759B?logo=wordpress&logoColor=white" alt="WordPress theme">
   <img src="https://img.shields.io/badge/PHP-theme-777BB4?logo=php&logoColor=white" alt="PHP theme">
@@ -13,7 +15,7 @@
   <img src="https://img.shields.io/badge/JavaScript-interactions-F7DF1E?logo=javascript&logoColor=111111" alt="JavaScript">
 </p>
 
-<p><a href="https://lu2-teamportfolio-production.up.railway.app/">Visit the live portfolio</a> · <a href="#projects">Explore projects</a> · <a href="#team">Meet the team</a> · <a href="#getting-started">Run it locally</a></p>
+<p><a href="#projects">Explore projects</a> · <a href="#team">Meet the team</a> · <a href="#getting-started">Run it locally</a></p>
 
 </div>
 
