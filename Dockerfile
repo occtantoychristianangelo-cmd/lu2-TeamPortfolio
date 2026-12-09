@@ -1,8 +1,9 @@
 FROM wordpress:php8.3-apache
 
-# PHP's Apache module requires prefork; prevent a second MPM from stopping Apache.
-RUN a2dismod mpm_event mpm_worker || true \
-    && a2enmod mpm_prefork
+# PHP's Apache module requires prefork; Apache can load only one MPM at a time.
+RUN a2dismod mpm_event || true
+RUN a2dismod mpm_worker || true
+RUN a2enmod mpm_prefork
 
 WORKDIR /var/www/html
 COPY --chown=www-data:www-data . /var/www/html/
