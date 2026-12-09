@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/JavaScript-interactions-F7DF1E?logo=javascript&logoColor=111111" alt="JavaScript">
 </p>
 
-<p><a href="#projects">Explore projects</a> · <a href="#team">Meet the team</a> · <a href="#getting-started">Run it locally</a></p>
+<p><a href="https://lu2-teamportfolio-production.up.railway.app/">Visit the live portfolio</a> · <a href="#projects">Explore projects</a> · <a href="#team">Meet the team</a> · <a href="#getting-started">Run it locally</a></p>
 
 </div>
 
