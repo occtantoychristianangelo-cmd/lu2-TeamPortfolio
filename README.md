@@ -170,6 +170,25 @@ This repository contains a WordPress site. Start it with a local WordPress envir
 
 To install only the theme in an existing WordPress site, copy `wp-content/themes/teamportfolio/` into that site's `wp-content/themes/` directory and activate it from the dashboard.
 
+## 🚂 Deploying to Railway
+
+This repository includes a Dockerfile for Railway. The WordPress service needs to connect to the MySQL service in the same Railway project, and uploaded media should use persistent storage.
+
+1. In Railway, open the WordPress service connected to this GitHub repository and deploy it with the repository's `Dockerfile`. Set the service variable `PORT` to `80`, the port used by Apache in the WordPress image.
+2. In the WordPress service's **Variables** tab, add `WORDPRESS_DB_HOST`, `WORDPRESS_DB_NAME`, `WORDPRESS_DB_USER`, and `WORDPRESS_DB_PASSWORD`. Set each value to a reference to the matching `MYSQLHOST`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` variable on your MySQL service. Use Railway's variable picker to select the MySQL service. Also add `MYSQLPORT` as a reference to the MySQL service's `MYSQLPORT` variable.
+3. In the WordPress service's **Settings → Networking**, generate a public domain.
+4. Attach a Railway volume to the WordPress service at `/var/www/html/wp-content/uploads` so media uploads persist across deploys.
+5. Import your Laragon SQL export into Railway's MySQL database. The database must be initialized before the imported site can load. The SQL file should contain the WordPress tables with the `wp_` prefix used by this project.
+6. Open the public domain. In WordPress Admin, confirm **Settings → General** uses the Railway URL and that **Appearance → Themes** has **LU2 Portfolio** active.
+
+The config reads Railway's database variables at runtime and uses the Railway public domain for the WordPress URLs. For a custom domain, set `WP_HOME` and `WP_SITEURL` on the WordPress service to that site's HTTPS URL. Keep database credentials in Railway Variables; do not commit them to this repository.
+
+### Import the Laragon SQL export
+
+The MySQL service is private by default. To import without making it public, run `railway connect --tunnel-only` from a terminal linked to this Railway project, select the MySQL service, then connect Laragon/HeidiSQL to the local host and port printed by the command. Use the database name, username, and password printed there; load and execute the exported `.sql` file against that database while the tunnel remains open. Alternatively, temporarily enable a TCP Proxy under the MySQL service's **Settings → Networking** and connect directly from Laragon/HeidiSQL, then disable the proxy after the import. The Railway CLI tunnel option is documented at [railway connect](https://docs.railway.com/cli/connect).
+
+If the old local URL appears in links or image paths after import, update those URLs with a WordPress-aware search-and-replace tool so serialized WordPress data stays valid.
+
 ## 🛠️ Customizing the site
 
 Most of the portfolio content is maintained in the theme rather than entered as WordPress posts. Use these locations when making updates:

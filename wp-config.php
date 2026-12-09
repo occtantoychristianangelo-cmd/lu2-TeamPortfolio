@@ -20,16 +20,24 @@
 
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define( 'DB_NAME', 'teamportfolio' );
+define( 'DB_NAME', getenv( 'WORDPRESS_DB_NAME' ) ?: ( getenv( 'MYSQLDATABASE' ) ?: 'teamportfolio' ) );
 
 /** Database username */
-define( 'DB_USER', 'root' );
+define( 'DB_USER', getenv( 'WORDPRESS_DB_USER' ) ?: ( getenv( 'MYSQLUSER' ) ?: 'root' ) );
 
 /** Database password */
-define( 'DB_PASSWORD', '' );
+define( 'DB_PASSWORD', getenv( 'WORDPRESS_DB_PASSWORD' ) ?: ( getenv( 'MYSQLPASSWORD' ) ?: '' ) );
 
 /** Database hostname */
-define( 'DB_HOST', 'localhost' );
+$db_host = getenv( 'WORDPRESS_DB_HOST' );
+if ( ! $db_host ) {
+	$db_host = getenv( 'MYSQLHOST' ) ?: 'localhost';
+}
+$db_port = getenv( 'MYSQLPORT' );
+if ( $db_port && 'localhost' !== $db_host && false === strpos( $db_host, ':' ) ) {
+	$db_host .= ':' . $db_port;
+}
+define( 'DB_HOST', $db_host );
 
 /** Database charset to use in creating database tables. */
 define( 'DB_CHARSET', 'utf8mb4' );
@@ -88,6 +96,21 @@ $table_prefix = 'wp_';
 define( 'WP_DEBUG', false );
 
 /* Add any custom values between this line and the "stop editing" line. */
+
+// Railway provides the public domain after one is assigned to this service.
+$site_url = getenv( 'WP_HOME' );
+if ( ! $site_url && getenv( 'RAILWAY_PUBLIC_DOMAIN' ) ) {
+	$site_url = 'https://' . getenv( 'RAILWAY_PUBLIC_DOMAIN' );
+}
+if ( $site_url ) {
+	define( 'WP_HOME', $site_url );
+	define( 'WP_SITEURL', getenv( 'WP_SITEURL' ) ?: $site_url );
+}
+
+// Let WordPress recognize HTTPS when Railway terminates TLS at its proxy.
+if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === $_SERVER['HTTP_X_FORWARDED_PROTO'] ) {
+	$_SERVER['HTTPS'] = 'on';
+}
 
 
 

@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+*.sql
+*.sql.gz
+*.zip
+*.bak
+*.backup
+backup/
+backups/
